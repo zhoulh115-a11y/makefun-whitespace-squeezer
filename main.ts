@@ -12,6 +12,7 @@ const fs = require("node:fs");
 const file = fs.readdirSync("/input")[0];
 const data = fs.readFileSync("/input/" + file);
 const n = data.length;
+const SPACE = 0x20;
 
 let read = 0;
 let write = 0;
@@ -25,13 +26,13 @@ while (read < n) {
     data[write++] = byte;
     hasText = false;
     pending = false;
-  } else if (byte === 0x20 || byte === 0x09) {
+  } else if (byte === SPACE || byte === 0x09) {
     // Blank: leading blanks are dropped at once; blanks after text are
     // remembered and emitted as one space only if more text follows.
     if (hasText) pending = true;
   } else {
     if (pending) {
-      data[write++] = 0x20;
+      data[write++] = SPACE;
       pending = false;
     }
     data[write++] = byte;
